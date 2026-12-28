@@ -7,7 +7,7 @@ export interface FaqItem {
 export const faqs: FaqItem[] = [
   {
     q: '¿Qué es una ofi-bodega?',
-    a: 'Es un galpón con oficina integrada, pensado para empresas que necesitan almacenar y operar mercadería y, a la vez, tener un espacio administrativo. En Punto Norte cada módulo tiene 400 m² cubiertos sobre un lote propio de 800 m².',
+    a: 'Es un galpón con oficina, baño y kitchenette, pensado para empresas que necesitan almacenar y operar mercadería y, a la vez, tener un espacio administrativo. En Punto Norte cada módulo tiene 400 m² cubiertos sobre un lote propio de 800 m².',
   },
   {
     q: '¿Qué tiene Punto Norte como hub logístico y tecnológico?',
@@ -15,15 +15,15 @@ export const faqs: FaqItem[] = [
   },
   {
     q: '¿Dónde está Punto Norte?',
-    a: 'Sobre Acceso Norte (RN 168), en Paraná, Entre Ríos, en el eje del Corredor Bioceánico. Tiene fácil acceso a las rutas RN 168, RN 12 y RN 18 y rápida conexión con puertos, aeropuertos y ferrocarril.',
+    a: 'Sobre Acceso Norte (RN 168), en Paraná, Entre Ríos, en el eje del corredor bioceánico, la ruta que conecta Argentina con Brasil, Paraguay y Chile. Tiene fácil acceso a las rutas RN 168, RN 12 y RN 18 y rápida conexión con puertos, aeropuertos y ferrocarril.',
   },
   {
     q: '¿Con cuánto se entra a un galpón en Punto Norte?',
-    a: 'Con un anticipo que depende de la etapa: desde US$ 65.400 en los galpones 1 a 4, US$ 87.400 en los 5 a 8 y US$ 98.600 en los 9 a 12. El resto se paga hasta en 18 cuotas mensuales en dólares. Quien entra en la primera etapa tiene el anticipo y la cuota más bajos.',
+    a: 'Con un anticipo que depende de la etapa: desde US$ 65.400 en los galpones 1 a 4, US$ 87.400 en los 5 a 8 y US$ 98.600 en los 9 a 12. El resto se paga hasta en 24 cuotas mensuales en dólares en los galpones 1 a 4, y hasta en 18 en los 5 a 12. Quien entra en la primera etapa tiene el anticipo y la cuota más bajos.',
   },
   {
     q: '¿Se puede pagar en cuotas?',
-    a: 'Sí. El esquema es un anticipo (desde US$ 65.400 en la primera etapa) y el saldo hasta en 18 cuotas mensuales en dólares. El plan exacto se confirma por WhatsApp con un asesor.',
+    a: 'Sí. El esquema es un anticipo (desde US$ 65.400 en la primera etapa) y el saldo hasta en 24 cuotas mensuales en dólares (18 en los galpones 5 a 12). El plan exacto se confirma por WhatsApp con un asesor.',
   },
   {
     q: '¿Qué renta puede dar un galpón?',

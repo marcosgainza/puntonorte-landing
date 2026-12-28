@@ -6,9 +6,9 @@
 
 export const site = {
   name: 'Punto Norte',
-  tagline: 'Complejo de galpones en el Acceso Norte de Paraná, a 5 minutos de la ciudad.',
+  tagline: 'Complejo de galpones en el Acceso Norte de Paraná.',
   description:
-    'Hub logístico y tecnológico en Acceso Norte (RN 168), Paraná, Entre Ríos: ofi-bodegas de 400 m² en lotes de 800 m² con gestión de almacenes (SGA), seguimiento de mercadería, seguridad y personal. Financiado: anticipo desde US$ 65.400 y saldo hasta en 18 cuotas mensuales en dólares, con renta proyectada de US$ 2.200 por mes.',
+    'Hub logístico y tecnológico en Acceso Norte (RN 168), Paraná, Entre Ríos: ofi-bodegas de 400 m² en lotes de 800 m² con gestión de almacenes (SGA), seguimiento de mercadería, seguridad y personal. Financiado: anticipo desde US$ 65.400 y saldo hasta en 24 cuotas mensuales en dólares, con renta proyectada de US$ 2.200 por mes.',
   // PENDIENTE: dominio final (también en astro.config.mjs).
   url: 'https://puntonorteparana.com.ar',
   locale: 'es-AR',
@@ -57,6 +57,7 @@ export const stages = [
     units: 'Galpones 1 a 4',
     price: 219000,
     downPayment: 65400,
+    cuotas: 24,
     balance: 153600,
     gain: 110000,
     yieldPct: '12%',
@@ -68,6 +69,7 @@ export const stages = [
     units: 'Galpones 5 a 8',
     price: 289000,
     downPayment: 87400,
+    cuotas: 18,
     balance: 201600,
     gain: 40000,
     yieldPct: '9,1%',
@@ -79,6 +81,7 @@ export const stages = [
     units: 'Galpones 9 a 12',
     price: 329000,
     downPayment: 98600,
+    cuotas: 18,
     balance: 230400,
     gain: 0,
     yieldPct: '8%',
@@ -88,7 +91,8 @@ export const stages = [
 
 export const rentMonthly = 2200;
 
-// Decisión de Marcos: en la página va "anticipo + saldo hasta en 18 cuotas mensuales", sin total ni valor de cuota.
+// Decisión de Marcos: en la página va "anticipo + saldo hasta en N cuotas mensuales", sin total ni valor de cuota.
+// Cuotas según el brochure (pág. 2): 24 en galpones 1 a 4, 18 en galpones 5 a 12.
 // El precio final (price) NO se muestra en la página por decisión de Marcos: solo anticipo y cuotas.
 
 export const specs = [

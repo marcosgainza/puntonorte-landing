@@ -9,7 +9,7 @@ const max = Math.max(...stages.map((s) => s.downPayment));
       <div class="eyebrow">Financiación</div>
       <h2 class="h2">Entrás con un anticipo y el resto en cuotas.</h2>
       <p class="lead">
-        Sin crédito bancario: un anticipo y el saldo hasta en 18 cuotas mensuales en dólares. Cuanto antes entrás,
+        Sin crédito bancario: un anticipo y el saldo hasta en {stages[0].cuotas} cuotas mensuales en dólares. Cuanto antes entrás,
         más bajo es el anticipo, porque los valores suben con cada etapa.
       </p>
     </div>
@@ -27,7 +27,7 @@ const max = Math.max(...stages.map((s) => s.downPayment));
           </div>
           <p class="kicker">Anticipo</p>
           <p class="price">{usd(s.downPayment)}</p>
-          <p class="plus">+ saldo <b>hasta en 18 cuotas mensuales</b></p>
+          <p class="plus">+ saldo <b>hasta en {s.cuotas} cuotas mensuales</b></p>
           <ul class="rows">
             <li><span>Renta proyectada</span><b>{usd(rentMonthly)}/mes</b></li>
             <li><span>Rinde bruto anual</span><b>≈ {s.yieldPct}</b></li>
