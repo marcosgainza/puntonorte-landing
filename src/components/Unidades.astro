@@ -1,0 +1,137 @@
+---
+import { stages, rentMonthly, usd, cuota, installments } from '../data/site';
+// Las 12 unidades de la etapa 1. Precio y anticipo salen de la etapa de cada galpón.
+// A CONFIRMAR con Nicolás: numeración real del plano y cuál es el módulo ya construido.
+const units = Array.from({ length: 12 }, (_, i) => {
+  const n = i + 1;
+  const s = stages[Math.floor(i / 4)];
+  return { n, stage: s.name, down: s.downPayment, cuota: cuota(s), status: 'Disponible' };
+});
+const first = units[0];
+---
+
+<section id="unidades" class="section unidades">
+  <div class="container">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Unidades</div>
+      <h2 class="h2">Elegí tu galpón.</h2>
+      <p class="lead">Tocá una unidad para ver su ficha. Las 12 de la etapa 1 están disponibles.</p>
+    </div>
+
+    <div class="wrap" data-reveal>
+      <div class="plan" role="radiogroup" aria-label="Galpones de la etapa 1">
+        {stages.map((s, si) => (
+          <div class="row">
+            <span class="rlabel">{s.name.replace('Etapa ', '')}</span>
+            <div class="cells">
+              {units.slice(si * 4, si * 4 + 4).map((u) => (
+                <button
+                  type="button"
+                  class:list={['cell', `st${si}`]}
+                  role="radio"
+                  aria-checked={u.n === 1 ? 'true' : 'false'}
+                  data-unit={JSON.stringify(u)}
+                >
+                  <b>{String(u.n).padStart(2, '0')}</b>
+                  <small>Anticipo {Math.round(u.down / 100) / 10}k</small>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="road">RN 168 · Acceso Norte</p>
+      </div>
+
+      <article class="ficha" aria-live="polite">
+        <p class="status"><span class="dot"></span><span data-f="status">{first.status}</span></p>
+        <h3>Galpón <span data-f="n">{String(first.n).padStart(2, '0')}</span></h3>
+        <p class="stage" data-f="stage">{first.stage}</p>
+        <p class="kicker">Anticipo</p>
+        <p class="price" data-f="down">{usd(first.down)}</p>
+        <p class="plus">+ {installments} cuotas de <b data-f="cuota">{usd(first.cuota)}</b></p>
+        <dl>
+          <div><dt>Superficie cubierta</dt><dd>400 m²</dd></div>
+          <div><dt>Lote</dt><dd>800 m²</dd></div>
+          <div><dt>Financiación</dt><dd>Anticipo + {installments} cuotas en USD</dd></div>
+          <div><dt>Renta proyectada</dt><dd>{usd(rentMonthly)}/mes</dd></div>
+        </dl>
+        <a href="#filtro" class="btn btn-accent" data-pick>Quiero que me asesoren por este galpón</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .unidades { background: var(--paper-2); }
+  .wrap { margin-top: clamp(32px, 5vw, 52px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .rlabel { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cell {
+    min-height: 72px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper);
+    display: grid; place-content: center; text-align: center; gap: 2px; transition: all .15s ease; color: var(--ink);
+  }
+  .cell b { font-size: 20px; font-weight: 900; }
+  .cell small { font-size: 12px; color: var(--muted); }
+  .cell:hover { border-color: var(--ink); }
+  .cell[aria-checked='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cell[aria-checked='true'] small { color: var(--accent); }
+  .cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .road {
+    margin-top: 4px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #fff;
+    background: var(--ink); border-radius: 8px; padding: 8px;
+  }
+  .ficha { background: var(--ink); color: #f3efe8; border-radius: 18px; padding: 26px; position: sticky; top: 84px; }
+  .status { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #bfe9cd; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); }
+  .ficha h3 { font-size: 30px; font-weight: 900; letter-spacing: -.02em; margin-top: 10px; }
+  .stage { color: var(--muted-d); font-size: 14px; }
+  .kicker { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--muted-d); }
+  .ficha .price { font-size: 40px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; color: #fff; }
+  .plus { margin-top: 4px; font-size: 16px; }
+  dl { margin: 14px 0 22px; border-top: 1px solid rgba(255,255,255,.12); }
+  dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14.5px; }
+  dt { color: var(--muted-d); }
+  dd { font-weight: 700; }
+  .ficha .btn { width: 100%; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    .ficha { position: static; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+
+<script>
+  const fmt = (n: number) => 'US$ ' + n.toLocaleString('es-AR');
+  const cells = Array.from(document.querySelectorAll<HTMLButtonElement>('.cell'));
+  const f = (k: string) => document.querySelector<HTMLElement>(`.ficha [data-f="${k}"]`)!;
+  let current = cells[0] ? JSON.parse(cells[0].dataset.unit!) : null;
+  const show = (btn: HTMLButtonElement) => {
+    cells.forEach((c) => c.setAttribute('aria-checked', String(c === btn)));
+    current = JSON.parse(btn.dataset.unit!);
+    f('n').textContent = String(current.n).padStart(2, '0');
+    f('stage').textContent = current.stage;
+    f('down').textContent = fmt(current.down);
+    f('cuota').textContent = fmt(current.cuota);
+    f('status').textContent = current.status;
+  };
+  cells.forEach((c, i) => {
+    c.addEventListener('click', () => show(c));
+    c.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const next = cells[(i + d + cells.length) % cells.length];
+      next.focus();
+      show(next);
+    });
+  });
+  // Al pedir asesoramiento por una unidad, el formulario la lleva al mensaje de WhatsApp.
+  document.querySelector('[data-pick]')?.addEventListener('click', () => {
+    const input = document.querySelector<HTMLInputElement>('#pn-form input[name="unidad"]');
+    const label = document.querySelector<HTMLElement>('#pn-form [data-unit-label]');
+    if (input && current) input.value = `Galpón ${String(current.n).padStart(2, '0')} (${current.stage})`;
+    if (label && current) { label.textContent = `Consulta por el galpón ${String(current.n).padStart(2, '0')}`; label.hidden = false; }
+  });
+</script>

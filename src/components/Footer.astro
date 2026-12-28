@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+---
+
+<footer class="footer dark">
+  <div class="container in">
+    <div>
+      <div class="brand"><Logo size={52} /><span>PUNTO<b>NORTE</b></span></div>
+      <p>Logística &amp; Cluster. Hub de ofi-bodegas en {site.address}, {site.city}, {site.region}.</p>
+    </div>
+    <div class="links">
+      <a href={site.social.instagram} target="_blank" rel="noopener">Instagram @puntonorteparana</a>
+      <a href="#filtro">Consultar por WhatsApp</a>
+    </div>
+  </div>
+  <div class="container legal">
+    Valores en dólares estadounidenses, de referencia y sujetos a disponibilidad. Las imágenes son ilustrativas.
+    La renta proyectada no constituye una garantía de rendimiento.
+  </div>
+</footer>
+
+<a href="#filtro" class="mbar btn btn-accent">Quiero que me asesoren</a>
+<a href="#filtro" class="wa-float" aria-label="Consultar por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3 5.5 5.5 0 0 1-1.2-2.9c0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>
+</a>
+
+<style>
+  .footer { padding: 56px 0 90px; border-top: 1px solid rgba(255,255,255,.08); }
+  .in { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; letter-spacing: .12em; font-weight: 600; color: #fff; }
+  .brand b { font-weight: 900; margin-left: 4px; color: var(--accent); }
+  .in p { color: var(--muted-d); margin-top: 8px; font-size: 14px; }
+  .links { display: grid; gap: 8px; font-size: 14px; color: #d8d2c8; }
+  .links a:hover { color: var(--accent); }
+  .legal { margin-top: 36px; font-size: 12px; color: #7d776e; max-width: 900px; }
+  .mbar { display: none; }
+  @media (max-width: 720px) {
+    .wa-float { display: none !important; }
+    .mbar {
+      display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; min-height: 56px;
+      box-shadow: 0 14px 34px -10px rgba(0,0,0,.55);
+    }
+  }
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 60px; height: 60px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--wa); color: #fff;
+    box-shadow: 0 14px 30px -10px rgba(37,211,102,.7);
+  }
+</style>
+
+<script>
+  // La barra fija se oculta cuando el formulario ya está en pantalla.
+  const bar = document.querySelector<HTMLElement>('.mbar');
+  const target = document.getElementById('filtro');
+  if (bar && target && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(([e]) => { bar.style.visibility = e.isIntersecting ? 'hidden' : 'visible'; }, { threshold: 0.15 });
+    watch.observe(target);
+  }
+</script>

@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+const points = [
+  'Sobre el eje del Corredor Bioceánico, frente a Acceso Norte (RN 168).',
+  'Fácil acceso a las rutas RN 168, RN 12 y RN 18, hacia el centro, el sur y el norte del país.',
+  'Rápida conexión con zonas portuarias, aeropuertos, ferrocarril y otros nodos de transporte.',
+];
+---
+
+<section id="ubicacion" class="section ubicacion">
+  <div class="container grid">
+    <div class="map" data-reveal>
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <defs>
+          <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" fill="none" stroke="#d9d1c3" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="400" height="300" fill="#ece7de" />
+        <rect width="400" height="300" fill="url(#g)" />
+        <path d="M-10 250 C 90 220, 160 170, 230 140 S 360 70, 420 40" stroke="#121212" stroke-width="14" fill="none" stroke-linecap="round" />
+        <path d="M-10 250 C 90 220, 160 170, 230 140 S 360 70, 420 40" stroke="#f2a31b" stroke-width="2" stroke-dasharray="10 10" fill="none" />
+        <text x="250" y="78" font-size="12" font-weight="700" fill="#121212" transform="rotate(-20 250 78)">RN 168 · ACCESO NORTE</text>
+        <g transform="translate(232 140)">
+          <circle r="26" fill="#f2a31b" opacity=".22" />
+          <circle r="12" fill="#f2a31b" />
+          <path d="M0 -6 5 6 0 3 -5 6Z" fill="#121212" />
+        </g>
+        <text x="40" y="285" font-size="12" font-weight="700" fill="#6b665e">PARANÁ · ENTRE RÍOS</text>
+      </svg>
+    </div>
+    <div data-reveal>
+      <div class="eyebrow">Ubicación</div>
+      <h2 class="h2">Sobre el Corredor Bioceánico, conectado con todo el país.</h2>
+      <ul class="points">
+        {points.map((p) => <li>{p}</li>)}
+      </ul>
+      <a class="btn btn-ghost maps" href={site.mapsUrl} target="_blank" rel="noopener">Ver en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ubicacion { background: var(--paper-2); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+  .map { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .map svg { display: block; width: 100%; height: auto; }
+  .points { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+  .points li { padding-left: 30px; position: relative; font-size: 16.5px; }
+  .points li::before {
+    content: ''; position: absolute; left: 0; top: 7px; width: 14px; height: 14px;
+    background: var(--accent); clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%);
+  }
+  .maps { margin-top: 30px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,108 @@
+---
+// Fuente: "PUNTO NORTE SGA (sistema gestion almacenamiento).pdf" del Drive.
+// A CONFIRMAR con Nicolás: qué de esto ya funciona hoy y qué se suma con las etapas.
+const tools = [
+  {
+    t: 'Gestión de almacenes (SGA)',
+    d: 'Sistema de gestión de almacenamiento para saber qué entra, dónde está y qué sale.',
+    icon: 'M4 5h16v4H4zM4 11h16v4H4zM4 17h10v2H4z',
+  },
+  {
+    t: 'Seguimiento de mercadería',
+    d: 'Trazabilidad de cada carga, desde la recepción hasta el despacho al transporte.',
+    icon: 'M3 12h4l3-7 4 14 3-7h4',
+  },
+  {
+    t: 'Conectividad y comunicación',
+    d: 'Infraestructura de comunicaciones y conectividad para operar el depósito en línea.',
+    icon: 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01',
+  },
+  {
+    t: 'Seguridad activa y pasiva',
+    d: 'Vigilancia privada presencial, monitoreo y acceso restringido al complejo.',
+    icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z',
+  },
+  {
+    t: 'Equipos de manipulación',
+    d: 'Racks para paletizado, autoelevadores y transpaletas disponibles en el complejo.',
+    icon: 'M3 20V8h8v12M11 14h7l3 3v3h-10M6 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01',
+  },
+  {
+    t: 'Personal especializado',
+    d: 'Equipo capacitado que recibe, controla, guarda y despacha la mercadería paletizada.',
+    icon: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  },
+  {
+    t: 'Frío controlado',
+    d: 'Admite mercaderías especiales que requieren cadena de frío, con control del personal.',
+    icon: 'M12 2v20M4 6l16 12M20 6L4 18',
+  },
+  {
+    t: 'Servicios compartidos',
+    d: 'Salas de reuniones, áreas de descanso y transporte y distribución dentro del complejo.',
+    icon: 'M3 21V9l9-6 9 6v12M9 21v-6h6v6',
+  },
+];
+---
+
+<section id="hub" class="section hub">
+  <div class="container">
+    <div class="head" data-reveal>
+      <div class="eyebrow">Hub logístico y tecnológico</div>
+      <h2 class="h2">No comprás solo un galpón. Entrás a un hub con todo resuelto.</h2>
+      <p class="lead">
+        Punto Norte Logística &amp; Cluster es un centro de transferencia de cargas: un conjunto de ofi-bodegas
+        que comparten tecnología, seguridad, equipos y personal. Tu empresa se instala y opera sin armar
+        todo desde cero, con ahorro en personal, seguridad y tiempo.
+      </p>
+    </div>
+    {[['Tecnología', tools.slice(0, 4)], ['Operación y servicios', tools.slice(4)]].map(([g, list]) => (
+    <>
+    <h3 class="group">{g}</h3>
+    <ul class="tools">
+      {(list as typeof tools).map((x) => (
+        <li data-reveal>
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={x.icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h3>{x.t}</h3>
+          <p>{x.d}</p>
+        </li>
+      ))}
+    </ul>
+    </>
+    ))}
+    <div class="flow" data-reveal aria-label="Cómo circula la mercadería">
+      {['Llega la carga', 'Control y recepción', 'Guardado en rack', 'Seguimiento en el SGA', 'Despacho al transporte'].map((s, i) => (
+        <div class="fstep"><span>{i + 1}</span>{s}</div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hub { background: #fff; }
+  .group { margin-top: clamp(32px, 4vw, 48px); font-size: 14px; font-weight: 800; color: var(--muted); }
+  .tools {
+    list-style: none; margin-top: 12px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+  }
+  .tools li { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .tools svg { color: var(--accent); }
+  .tools h3 { font-size: 16.5px; font-weight: 800; margin-top: 14px; }
+  .tools p { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+  .flow {
+    margin-top: 28px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--ink); color: #f3efe8; border-radius: 16px; overflow: hidden;
+  }
+  .fstep { padding: 18px 16px; font-size: 14.5px; font-weight: 600; border-right: 1px solid rgba(255,255,255,.1); display: flex; gap: 10px; align-items: center; }
+  .fstep:last-child { border-right: 0; }
+  .fstep span {
+    width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800;
+  }
+  @media (max-width: 1000px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .flow { grid-template-columns: 1fr; }
+    .fstep { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  }
+  @media (max-width: 480px) { .tools { grid-template-columns: 1fr; } }
+</style>

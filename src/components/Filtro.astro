@@ -1,0 +1,187 @@
+---
+import { site } from '../data/site';
+// Formulario filtro: 3 preguntas -> guarda en Google Sheets -> abre WhatsApp con etiqueta de campaña.
+const questions = [
+  {
+    name: 'objetivo',
+    label: '¿Para qué lo querés?',
+    options: ['Invertir y alquilar', 'Uso propio para mi empresa', 'Las dos cosas'],
+  },
+  {
+    name: 'pago',
+    label: '¿Cómo pensás pagarlo?',
+    options: ['Contado', 'Anticipo y cuotas', 'Todavía no lo sé'],
+  },
+  {
+    name: 'plazo',
+    label: '¿Cuándo querés avanzar?',
+    options: ['Este mes', 'En 1 a 3 meses', 'Solo estoy mirando'],
+  },
+];
+---
+
+<section id="filtro" class="section dark filtro">
+  <div class="container grid">
+    <div data-reveal>
+      <div class="eyebrow">Asesoramiento</div>
+      <h2 class="h2">Contanos qué buscás y te pasamos la unidad que te conviene.</h2>
+      <p class="lead">
+        Son 3 preguntas. Después se abre WhatsApp con tus respuestas y te atiende una persona,
+        no un bot.
+      </p>
+      <ul class="steps">
+        <li><b>1</b> Respondés en 20 segundos</li>
+        <li><b>2</b> Te escribimos por WhatsApp</li>
+        <li><b>3</b> Coordinamos la visita al módulo construido</li>
+      </ul>
+    </div>
+
+    <form id="pn-form" class="card" novalidate data-reveal data-wa={site.whatsapp} data-hook={site.sheetsWebhook}>
+      <input type="hidden" name="unidad" value="" />
+      <p class="unit-label" data-unit-label hidden></p>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      {questions.map((q, i) => (
+        <fieldset class="q">
+          <legend><span>{i + 1}/3</span> {q.label}</legend>
+          <div class="chips">
+            {q.options.map((o) => (
+              <label class="chip">
+                <input type="radio" name={q.name} value={o} required />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="fields">
+        <label class="field">
+          <span>Tu nombre</span>
+          <input type="text" name="nombre" autocomplete="name" placeholder="Nombre y apellido" required />
+        </label>
+        <label class="field">
+          <span>Ciudad <em>(opcional)</em></span>
+          <input type="text" name="ciudad" autocomplete="address-level2" placeholder="Paraná, Santa Fe…" />
+        </label>
+      </div>
+      <p class="err" role="alert" hidden>Respondé las 3 preguntas y dejanos tu nombre.</p>
+      <button type="submit" class="btn btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.8-4.3 5.5 5.5 0 0 1-1.2-2.9c0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>
+        Continuar por WhatsApp
+      </button>
+      <p class="ok" role="status" hidden>Listo. Te abrimos WhatsApp con tus respuestas…</p>
+      <p class="fine">Al continuar aceptás que te contactemos por WhatsApp sobre Punto Norte.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .filtro { background: radial-gradient(1200px 500px at 80% 0%, #2a2216 0%, var(--ink) 60%); }
+  .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
+  .steps { list-style: none; margin-top: 34px; display: grid; gap: 14px; }
+  .steps li { display: flex; align-items: center; gap: 14px; color: #e3ddd2; font-weight: 500; }
+  .steps b {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: rgba(242,163,27,.14); color: var(--accent); font-size: 14px;
+  }
+  .card { background: #fff; color: var(--ink); border-radius: 20px; padding: clamp(22px, 3.4vw, 36px); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+  .unit-label { display: inline-block; margin-bottom: 14px; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
+  .progress { height: 6px; border-radius: 999px; background: var(--paper-2); margin-bottom: 22px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+  .ok { margin-top: 14px; color: #1f7a3d; font-weight: 700; text-align: center; }
+  .q { border: 0; margin-bottom: 22px; }
+  legend { font-weight: 800; font-size: 17px; margin-bottom: 12px; }
+  legend span { color: var(--accent); font-size: 13px; margin-right: 6px; font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    border: 1.5px solid var(--line); font-size: 15px; font-weight: 600; transition: all .15s ease; user-select: none;
+  }
+  .chip:hover span { border-color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+  .field span { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .field em { font-style: normal; color: var(--muted); font-weight: 500; }
+  .field input {
+    width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 14px;
+    font: inherit; font-size: 16px; background: var(--paper);
+  }
+  .field input:focus { border-color: var(--ink); outline: none; }
+  .err { margin-top: 14px; color: #b42318; font-weight: 600; font-size: 14px; }
+  .btn-wa { width: 100%; margin-top: 20px; background: var(--wa); color: #06341a; min-height: 56px; font-size: 17px; }
+  .btn-wa:hover { background: #2ee070; }
+  .fine { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.getElementById('pn-form') as HTMLFormElement | null;
+  if (form) {
+    const err = form.querySelector<HTMLElement>('.err')!;
+    const bar = form.querySelector<HTMLElement>('.progress span')!;
+    const steps = ['objetivo', 'pago', 'plazo', 'nombre'];
+    const update = () => {
+      const fd = new FormData(form);
+      const done = steps.filter((k) => String(fd.get(k) || '').trim()).length;
+      bar.style.width = (done / steps.length) * 100 + '%';
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const get = (k: string) => String(fd.get(k) || '').trim();
+      const data = {
+        objetivo: get('objetivo'),
+        pago: get('pago'),
+        plazo: get('plazo'),
+        nombre: get('nombre'),
+        ciudad: get('ciudad'),
+        unidad: get('unidad'),
+      };
+      if (!data.objetivo || !data.pago || !data.plazo || !data.nombre) {
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+
+      const PN = (window as any).PN || { utm: {}, tag: 'PN-ER' };
+      const calificado = data.plazo !== 'Solo estoy mirando' ? 'Sí' : 'No';
+
+      // 1) Planilla de Google (no bloquea: si falla, igual se abre WhatsApp).
+      const hook = form.dataset.hook;
+      if (hook) {
+        const payload = JSON.stringify({
+          ...data,
+          calificado,
+          etiqueta: PN.tag,
+          ...PN.utm,
+          pagina: location.href,
+          fecha: new Date().toISOString(),
+        });
+        try {
+          const ok = navigator.sendBeacon?.(hook, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+          if (!ok) fetch(hook, { method: 'POST', mode: 'no-cors', body: payload, keepalive: true });
+        } catch {}
+      }
+
+      // 2) Meta Pixel: evento Lead con las respuestas (para optimizar campañas).
+      const fbq = (window as any).fbq;
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', { content_name: PN.tag, objetivo: data.objetivo, plazo: data.plazo });
+      }
+
+      // 3) WhatsApp con la etiqueta de campaña al principio del mensaje.
+      const msg =
+        `[${PN.tag}] Hola, soy ${data.nombre}${data.ciudad ? ' de ' + data.ciudad : ''}. ` +
+        `Me interesa ${data.unidad ? 'el ' + data.unidad : 'un galpón'} en Punto Norte.\n` +
+        `• Busco: ${data.objetivo}\n• Pago: ${data.pago}\n• Plazo: ${data.plazo}`;
+      const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`;
+      form.querySelector<HTMLElement>('.ok')!.hidden = false;
+      setTimeout(() => { window.location.href = url; }, 600);
+    });
+  }
+</script>

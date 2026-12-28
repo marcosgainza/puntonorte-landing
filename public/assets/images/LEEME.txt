@@ -1,0 +1,10 @@
+Fotos de la landing. Copiar desde el Drive "Punto Norte - Almacenamiento y Logística"
+y renombrar así (JPG, horizontales, idealmente 1600 px de ancho y menos de 300 KB):
+
+  hero.jpg       Foto principal de fondo (el módulo construido de frente, o aérea del predio).
+  galpon-1.jpg   Módulo construido (grande, arriba en la galería).
+  galpon-2.jpg   Interior del galpón.
+  galpon-3.jpg   Oficina o playa de carga.
+  ../og-image.jpg  1200x630 para cuando se comparte el link por WhatsApp/redes.
+
+Si falta una foto, la landing muestra un fondo gris oscuro en su lugar (no se rompe).

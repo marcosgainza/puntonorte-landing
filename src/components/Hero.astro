@@ -1,0 +1,102 @@
+---
+import { site, specs, stages, usd, cuota, installments } from '../data/site';
+import { withBase } from '../lib/url';
+import Logo from './Logo.astro';
+const first = stages[0];
+---
+
+<header class="topbar">
+  <div class="container topbar-in">
+    <a href="#" class="brand" aria-label={site.name}>
+      <Logo size={44} />
+      <span>PUNTO<b>NORTE</b></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#precios">Precios</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#hub">El hub</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a href="#filtro" class="btn btn-accent btn-sm">Asesorarme</a>
+  </div>
+</header>
+
+<section class="hero dark">
+  <div class="hero-bg photo" style={`--img:url('${withBase('/assets/images/hero.jpg')}')`} aria-hidden="true"></div>
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <div class="pill"><span class="dot"></span>100% financiado · 12 unidades disponibles</div>
+      <h1>Complejo de galpones en el Acceso Norte de Paraná.</h1>
+      <p class="hero-lead">
+        Naves industriales de 400 m² en lotes de 800 m² para almacenamiento o servicios, a 5 minutos
+        de la ciudad y con salida directa a la ruta. Entrás con un anticipo y pagás el resto en cuotas
+        en dólares. Alta rentabilidad, sin mantenimiento.
+      </p>
+      <div class="hero-cta">
+        <a href="#filtro" class="btn btn-accent">Quiero que me asesoren</a>
+        <a href="#precios" class="btn btn-ghost">Anticipo desde {usd(first.downPayment)}</a>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <dl class="specs">
+      {specs.map((s) => (
+        <div class="spec"><dt>{s.k}</dt><dd>{s.v}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(18,18,18,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    color: #fff; border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .topbar-in { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+  .brand span { color: #fff; font-weight: 600; letter-spacing: .12em; font-size: 15px; }
+  .brand b { font-weight: 900; margin-left: 4px; }
+  .nav { display: flex; gap: 28px; font-size: 14px; color: #cfc9bf; }
+  .nav a:hover { color: #fff; }
+  .btn-sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+  @media (max-width: 820px) { .nav { display: none; } }
+
+  .hero { position: relative; padding: clamp(72px, 12vw, 150px) 0 0; overflow: hidden; isolation: isolate; }
+  .hero-bg { position: absolute; inset: 0; border-radius: 0; z-index: -1; }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(18,18,18,.94) 0%, rgba(18,18,18,.72) 55%, rgba(18,18,18,.35) 100%),
+                linear-gradient(0deg, rgba(18,18,18,1) 0%, rgba(18,18,18,0) 40%);
+  }
+  .hero-copy { max-width: 760px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    font-size: 13px; font-weight: 600; color: #e8e2d8;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 4px rgba(37,211,102,.18); }
+  h1 {
+    margin-top: 22px; font-size: clamp(38px, 6.6vw, 82px); line-height: .98; letter-spacing: -.035em; font-weight: 900;
+    text-wrap: balance;
+  }
+  .hero-lead { margin-top: 22px; font-size: clamp(17px, 1.8vw, 21px); color: #c9c2b7; max-width: 56ch; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+  .specs {
+    margin-top: clamp(56px, 9vw, 110px);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .spec { padding: 26px 0 34px; border-right: 1px solid rgba(255,255,255,.12); padding-left: 22px; }
+  .spec:first-child { padding-left: 0; }
+  .spec:last-child { border-right: 0; }
+  .spec dt { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.02em; color: #fff; }
+  .spec dd { font-size: 14px; color: var(--muted-d); margin-top: 2px; }
+  @media (max-width: 720px) {
+    .specs { grid-template-columns: 1fr 1fr; }
+    .spec { padding: 20px 0 22px 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .spec:nth-child(odd) { padding-left: 0; }
+    .spec:nth-child(2n) { border-right: 0; }
+  }
+</style>

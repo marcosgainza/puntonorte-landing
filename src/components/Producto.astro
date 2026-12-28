@@ -1,0 +1,55 @@
+---
+import { withBase } from '../lib/url';
+const uses = [
+  { t: 'Depósito y distribución', d: 'Altura y superficie libre para estiba, con lugar de maniobra dentro del lote.' },
+  { t: 'Oficina integrada', d: 'Administración y atención en el mismo módulo, sin alquilar otro espacio.' },
+  { t: 'Renta a empresas', d: 'Logística, distribuidoras y servicios buscan galpones chicos bien ubicados.' },
+  { t: 'Lote propio de 800 m²', d: 'El doble de la superficie cubierta: playa de carga, estacionamiento y crecimiento.' },
+];
+// Fotos: copiar desde Drive a public/assets/images con estos nombres (ver LEEME en esa carpeta).
+const gallery = ['galpon-1.jpg', 'galpon-2.jpg', 'galpon-3.jpg'];
+---
+
+<section id="producto" class="section dark producto">
+  <div class="container grid">
+    <div data-reveal>
+      <div class="eyebrow">El galpón</div>
+      <h2 class="h2">Un módulo pensado para trabajar o para alquilar.</h2>
+      <p class="lead">
+        El primer módulo ya está construido y se puede visitar. Es el mismo que vas a comprar:
+        400 m² cubiertos con oficina, sobre un lote de 800 m².
+      </p>
+      <ul class="uses">
+        {uses.map((u) => (
+          <li><h3>{u.t}</h3><p>{u.d}</p></li>
+        ))}
+      </ul>
+    </div>
+    <div class="gallery" data-reveal>
+      {gallery.map((g, i) => (
+        <div class:list={['photo', `g${i + 1}`]} style={`--img:url('${withBase('/assets/images/' + g)}')`} role="img" aria-label={`Punto Norte, foto ${i + 1}`}>
+          {i === 0 && <span class="badge">Módulo construido</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+  .uses { list-style: none; margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+  .uses li { border-top: 2px solid var(--accent); padding-top: 14px; }
+  .uses h3 { font-size: 17px; font-weight: 800; color: #fff; }
+  .uses p { font-size: 14.5px; color: var(--muted-d); margin-top: 6px; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 260px 200px; gap: 14px; }
+  .g1 { grid-column: 1 / 3; }
+  .badge {
+    position: absolute; left: 16px; bottom: 16px; background: rgba(18,18,18,.8); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; letter-spacing: .04em;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-rows: 220px 160px; }
+  }
+  @media (max-width: 520px) { .uses { grid-template-columns: 1fr; } }
+</style>

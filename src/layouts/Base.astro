@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import { site, stages, rentMonthly } from '../data/site';
+import { faqs } from '../data/faq';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = `${site.name} · Complejo de galpones en el Acceso Norte de ${site.city}`,
+  description = site.description,
+  path = '/',
+} = Astro.props;
+
+const canonical = new URL(withBase(path), Astro.site).href;
+const ogImage = new URL(withBase('/assets/og-image.jpg'), Astro.site).href;
+
+// ---------- JSON-LD: el desarrollo como lugar + oferta (SEO local + GEO) ----------
+const placeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  '@id': `${site.url}/#place`,
+  name: `${site.name} · Ofi-bodegas`,
+  description: site.description,
+  url: site.url,
+  image: ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  amenityFeature: ['Sistema de gestión de almacenes (SGA)', 'Seguimiento de mercadería', 'Conectividad y comunicaciones', 'Seguridad activa y pasiva con vigilancia y monitoreo', 'Acceso restringido', 'Racks para paletizado', 'Autoelevadores y transpaletas', 'Personal de recepción y despacho', 'Frío controlado', 'Salas de reuniones'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+};
+
+const offerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Ofi-bodega de 400 m² cubiertos en lote de 800 m² · Punto Norte',
+  description: `Galpón con oficina sobre ${site.address}, ${site.city}. Renta proyectada US$ ${rentMonthly.toLocaleString('es-AR')} por mes.`,
+  image: ogImage,
+  brand: { '@type': 'Brand', name: site.name },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'USD',
+    offerCount: 12,
+    availability: 'https://schema.org/InStock',
+    areaServed: { '@type': 'City', name: site.city },
+    description: `Financiado: anticipo desde US$ ${Math.min(...stages.map((s) => s.downPayment)).toLocaleString('es-AR')} y saldo en cuotas mensuales en dólares.`,
+  },
+};
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: site.url,
+  image: ogImage,
+  telephone: site.phoneDisplay,
+  areaServed: [
+    { '@type': 'City', name: 'Paraná' },
+    { '@type': 'State', name: 'Entre Ríos' },
+    { '@type': 'State', name: 'Santa Fe' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: site.country },
+  sameAs: Object.values(site.social),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#121212" />
+    <meta name="geo.region" content={site.regionCode} />
+    <meta name="geo.placename" content={`${site.city}, ${site.region}`} />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+    <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
+    <link rel="alternate" type="text/plain" href={withBase('/llms.txt')} title="Resumen para modelos de IA" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(placeSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(offerSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+    {site.meta.domainVerification && <meta name="facebook-domain-verification" content={site.meta.domainVerification} />}
+
+    {site.meta.pixelId && (
+      <script is:inline define:vars={{ pixelId: site.meta.pixelId }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        fbq('track', 'PageView');
+      </script>
+    )}
+
+    <!-- Campaña: guarda UTMs/fbclid de la primera visita y define la etiqueta [PN-ER]/[PN-CAP]. -->
+    <script is:inline define:vars={{ tags: site.campaignTags }}>
+      (function () {
+        var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'c'];
+        var q = new URLSearchParams(location.search);
+        var stored = {};
+        try { stored = JSON.parse(sessionStorage.getItem('pn_utm') || '{}'); } catch (e) {}
+        var fresh = {};
+        KEYS.forEach(function (k) { if (q.get(k)) fresh[k] = q.get(k); });
+        var utm = Object.keys(fresh).length ? fresh : stored;
+        try { sessionStorage.setItem('pn_utm', JSON.stringify(utm)); } catch (e) {}
+        var hint = ((utm.c || '') + ' ' + (utm.utm_campaign || '')).toLowerCase();
+        window.PN = { utm: utm, tag: /cap/.test(hint) ? tags.cap : tags.default };
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const io =
+        'IntersectionObserver' in window
+          ? new IntersectionObserver(
+              (entries, obs) =>
+                entries.forEach((e) => {
+                  if (e.isIntersecting) {
+                    e.target.classList.add('rv-in');
+                    obs.unobserve(e.target);
+                  }
+                }),
+              { threshold: 0.12 }
+            )
+          : null;
+      els.forEach((el) => {
+        el.classList.add('rv');
+        io ? io.observe(el) : el.classList.add('rv-in');
+      });
+    </script>
+  </body>
+</html>
