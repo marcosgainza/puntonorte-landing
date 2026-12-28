@@ -88,11 +88,7 @@ export const stages = [
 
 export const rentMonthly = 2200;
 
-// Cantidad de cuotas mensuales en USD del saldo. A CONFIRMAR con Nicolás:
-// el brochure dice "18 Cuotas Mensuales" pero también muestra valores que dan 24 cuotas.
-// Cambiar acá y se recalcula toda la página.
-export const installments = 18;
-export const cuota = (s: { balance: number }) => Math.round(s.balance / installments);
+// Decisión de Marcos: en la página va "anticipo + saldo en cuotas", sin cantidad ni valor de cuota.
 // El precio final (price) NO se muestra en la página por decisión de Marcos: solo anticipo y cuotas.
 
 export const specs = [

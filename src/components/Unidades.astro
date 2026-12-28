@@ -1,11 +1,11 @@
 ---
-import { stages, rentMonthly, usd, cuota, installments } from '../data/site';
+import { stages, rentMonthly, usd } from '../data/site';
 // Las 12 unidades de la etapa 1. Precio y anticipo salen de la etapa de cada galpón.
 // A CONFIRMAR con Nicolás: numeración real del plano y cuál es el módulo ya construido.
 const units = Array.from({ length: 12 }, (_, i) => {
   const n = i + 1;
   const s = stages[Math.floor(i / 4)];
-  return { n, stage: s.name, down: s.downPayment, cuota: cuota(s), status: 'Disponible' };
+  return { n, stage: s.name, down: s.downPayment, status: 'Disponible' };
 });
 const first = units[0];
 ---
@@ -48,11 +48,11 @@ const first = units[0];
         <p class="stage" data-f="stage">{first.stage}</p>
         <p class="kicker">Anticipo</p>
         <p class="price" data-f="down">{usd(first.down)}</p>
-        <p class="plus">+ {installments} cuotas de <b data-f="cuota">{usd(first.cuota)}</b></p>
+        <p class="plus">+ saldo en <b>cuotas en dólares</b></p>
         <dl>
           <div><dt>Superficie cubierta</dt><dd>400 m²</dd></div>
           <div><dt>Lote</dt><dd>800 m²</dd></div>
-          <div><dt>Financiación</dt><dd>Anticipo + {installments} cuotas en USD</dd></div>
+          <div><dt>Financiación</dt><dd>Anticipo + cuotas en USD</dd></div>
           <div><dt>Renta proyectada</dt><dd>{usd(rentMonthly)}/mes</dd></div>
         </dl>
         <a href="#filtro" class="btn btn-accent" data-pick>Quiero que me asesoren por este galpón</a>
@@ -113,7 +113,6 @@ const first = units[0];
     f('n').textContent = String(current.n).padStart(2, '0');
     f('stage').textContent = current.stage;
     f('down').textContent = fmt(current.down);
-    f('cuota').textContent = fmt(current.cuota);
     f('status').textContent = current.status;
   };
   cells.forEach((c, i) => {

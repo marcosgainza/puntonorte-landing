@@ -1,5 +1,5 @@
 ---
-import { stages, rentMonthly, usd, cuota, installments } from '../data/site';
+import { stages, rentMonthly, usd } from '../data/site';
 const max = Math.max(...stages.map((s) => s.downPayment));
 ---
 
@@ -9,8 +9,8 @@ const max = Math.max(...stages.map((s) => s.downPayment));
       <div class="eyebrow">Financiación</div>
       <h2 class="h2">Entrás con un anticipo y el resto en cuotas.</h2>
       <p class="lead">
-        Sin crédito bancario: anticipo y {installments} cuotas mensuales en dólares. Cuanto antes entrás,
-        más bajos son el anticipo y la cuota, porque los valores suben con cada etapa.
+        Sin crédito bancario: un anticipo y el saldo en cuotas en dólares. Cuanto antes entrás,
+        más bajo es el anticipo, porque los valores suben con cada etapa.
       </p>
     </div>
 
@@ -27,7 +27,7 @@ const max = Math.max(...stages.map((s) => s.downPayment));
           </div>
           <p class="kicker">Anticipo</p>
           <p class="price">{usd(s.downPayment)}</p>
-          <p class="plus">+ {installments} cuotas de <b>{usd(cuota(s))}</b></p>
+          <p class="plus">+ saldo en <b>cuotas en dólares</b></p>
           <ul class="rows">
             <li><span>Renta proyectada</span><b>{usd(rentMonthly)}/mes</b></li>
             <li><span>Rinde bruto anual</span><b>≈ {s.yieldPct}</b></li>
