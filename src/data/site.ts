@@ -8,7 +8,7 @@ export const site = {
   name: 'Punto Norte',
   tagline: 'Complejo de galpones en el Acceso Norte de Paraná, a 5 minutos de la ciudad.',
   description:
-    'Hub logístico y tecnológico en Acceso Norte (RN 168), Paraná, Entre Ríos: ofi-bodegas de 400 m² en lotes de 800 m² con gestión de almacenes (SGA), seguimiento de mercadería, seguridad y personal. Financiado: anticipo desde US$ 65.400 y saldo en cuotas en dólares, con renta proyectada de US$ 2.200 por mes.',
+    'Hub logístico y tecnológico en Acceso Norte (RN 168), Paraná, Entre Ríos: ofi-bodegas de 400 m² en lotes de 800 m² con gestión de almacenes (SGA), seguimiento de mercadería, seguridad y personal. Financiado: anticipo desde US$ 65.400 y saldo hasta en 18 cuotas mensuales en dólares, con renta proyectada de US$ 2.200 por mes.',
   // PENDIENTE: dominio final (también en astro.config.mjs).
   url: 'https://puntonorteparana.com.ar',
   locale: 'es-AR',
@@ -88,7 +88,7 @@ export const stages = [
 
 export const rentMonthly = 2200;
 
-// Decisión de Marcos: en la página va "anticipo + saldo en cuotas", sin cantidad ni valor de cuota.
+// Decisión de Marcos: en la página va "anticipo + saldo hasta en 18 cuotas mensuales", sin total ni valor de cuota.
 // El precio final (price) NO se muestra en la página por decisión de Marcos: solo anticipo y cuotas.
 
 export const specs = [

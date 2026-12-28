@@ -19,11 +19,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: '¿Con cuánto se entra a un galpón en Punto Norte?',
-    a: 'Con un anticipo que depende de la etapa: desde US$ 65.400 en los galpones 1 a 4, US$ 87.400 en los 5 a 8 y US$ 98.600 en los 9 a 12. El resto se paga en cuotas mensuales en dólares. Quien entra en la primera etapa tiene el anticipo y la cuota más bajos.',
+    a: 'Con un anticipo que depende de la etapa: desde US$ 65.400 en los galpones 1 a 4, US$ 87.400 en los 5 a 8 y US$ 98.600 en los 9 a 12. El resto se paga hasta en 18 cuotas mensuales en dólares. Quien entra en la primera etapa tiene el anticipo y la cuota más bajos.',
   },
   {
     q: '¿Se puede pagar en cuotas?',
-    a: 'Sí. El esquema es un anticipo (desde US$ 65.400 en la primera etapa) y el saldo en cuotas mensuales en dólares. El plan exacto se confirma por WhatsApp con un asesor.',
+    a: 'Sí. El esquema es un anticipo (desde US$ 65.400 en la primera etapa) y el saldo hasta en 18 cuotas mensuales en dólares. El plan exacto se confirma por WhatsApp con un asesor.',
   },
   {
     q: '¿Qué renta puede dar un galpón?',
