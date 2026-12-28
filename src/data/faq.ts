@@ -15,7 +15,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: '¿Dónde está Punto Norte?',
-    a: 'Sobre Acceso Norte (RN 168), en Paraná, Entre Ríos, en el eje del corredor bioceánico, la ruta que conecta Argentina con Brasil, Paraguay y Chile. Tiene fácil acceso a las rutas RN 168, RN 12 y RN 18 y rápida conexión con puertos, aeropuertos y ferrocarril.',
+    a: 'Sobre Acceso Norte (RN 168), a 3 minutos de la ciudad de Paraná, Entre Ríos, en el eje del corredor bioceánico, la ruta que conecta Argentina con Brasil, Paraguay y Chile. Tiene fácil acceso a las rutas RN 168, RN 12 y RN 18 y rápida conexión con puertos, aeropuertos y ferrocarril.',
   },
   {
     q: '¿Con cuánto se entra a un galpón en Punto Norte?',
