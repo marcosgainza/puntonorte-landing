@@ -9,6 +9,11 @@ npm run dev      # http://localhost:4321
 npm run build    # sitio estático en /dist (subir el contenido a public_html)
 ```
 
+## Dirección pública en GitHub Pages
+El workflow `.github/workflows/pages.yml` compila y publica cada push a `main`.
+Una sola vez: en el repo, Settings > Pages > Source: **GitHub Actions**.
+Queda en `https://marcosgainza.github.io/puntonorte-landing/` (con cuenta gratis el repo tiene que ser público).
+
 ## Flujo de captación
 1. El anuncio de Meta llega con UTMs. Para Capital usar `utm_campaign` con "cap" (o `?c=cap`) y el mensaje sale con `[PN-CAP]`; si no, `[PN-ER]`.
 2. Formulario filtro de 3 preguntas (objetivo, pago, plazo) + nombre.
@@ -30,4 +35,4 @@ npm run build    # sitio estático en /dist (subir el contenido a public_html)
 - [ ] `meta.pixelId` y `meta.domainVerification`.
 - [ ] `geo`: coordenadas exactas del predio.
 - [ ] Fotos en `public/assets/images/` (ver LEEME.txt) y `public/assets/og-image.jpg`.
-- [ ] Confirmar con Nicolás: plan de cuotas (18 o 24), anticipos y textos de ubicación.
+- [ ] Confirmar con Nicolás: anticipos y textos de ubicación. (Las cuotas van sin cantidad, decisión de Marcos.)
